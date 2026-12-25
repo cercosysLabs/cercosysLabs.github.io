@@ -1,0 +1,59 @@
+FIZZYLAB FRIEND LINKS - ONE-TIME SETUP (about 15 minutes, free)
+=============================================================
+
+What this does
+--------------
+"Challenge a friend" and "Invite" now share links like:
+  https://cercosyslabs.github.io/tubey/c/?levelId=18&targetMoves=21&inviterCode=ABC123
+
+- Friend HAS FizzyLab      -> the link opens FizzyLab straight into the challenge popup.
+- Friend does NOT have it -> this small website opens Google Play; after install,
+                             FizzyLab opens the same challenge (via the install referrer).
+
+For this to work, the files in this folder must be online at that address.
+
+Step 1 - Put the website online (GitHub Pages, free)
+----------------------------------------------------
+1. Go to github.com and sign up with the username  cercosysLabs
+   (if that name is taken, pick another and see Step 4).
+2. Click "New repository". Name it exactly:  cercosysLabs.github.io
+   Set it to Public. Create it.
+3. Click "uploading an existing file" and drag in EVERYTHING from this folder:
+     .nojekyll, app-ads.txt, index.html, the .well-known folder, the tubey folder.
+   (If your computer hides the .well-known folder or the .nojekyll file, turn on
+   "show hidden files" first. Both are needed.)
+4. Click "Commit changes". Wait 2 minutes.
+5. Check these open in your browser:
+     https://cercosyslabs.github.io/
+     https://cercosyslabs.github.io/app-ads.txt
+     https://cercosyslabs.github.io/tubey/privacy/
+     https://cercosyslabs.github.io/.well-known/assetlinks.json
+     https://cercosyslabs.github.io/tubey/c/?levelId=18&targetMoves=21&inviterCode=ABC123
+
+Step 2 - After your first upload to Play Console
+------------------------------------------------
+Google re-signs apps installed from Play with its own key, so Android also needs
+that key's fingerprint:
+1. Play Console -> FizzyLab -> Test and release -> App integrity -> App signing.
+2. Copy the SHA-256 under "App signing key certificate".
+3. Open .well-known/assetlinks.json in your GitHub repo (pencil icon to edit) and add it
+   as a second line in the list, like this:
+     "sha256_cert_fingerprints": [
+       "2A:84:0E:FB:...(already there, your upload key)...",
+       "AB:CD:EF:...(the one you just copied)..."
+     ]
+   Save (Commit changes).
+
+Step 3 - Check
+--------------
+Send yourself a challenge link on WhatsApp and tap it on a phone with FizzyLab installed.
+It should open FizzyLab with the CHALLENGE! popup.
+Google's checker: https://developers.google.com/digital-asset-links/tools/generator
+(Hosting site: cercosyslabs.github.io, App package name: com.cercosys.pourlab,
+ fingerprint: the Play app signing SHA-256.)
+
+Step 4 - Only if you used a different GitHub username
+-----------------------------------------------------
+Tell Claude the username, or change it yourself in two places:
+- app/build.gradle.kts:  val LINK_HOST = "yourname.github.io"
+- the repository name:   yourname.github.io

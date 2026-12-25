@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cercosys.pourlab",
+      "sha256_cert_fingerprints": [
+        "2A:84:0E:FB:E4:05:0C:EC:E2:3E:BB:79:8F:D1:7A:30:1E:5B:D0:C5:2E:32:DA:9A:42:B7:9E:4A:F1:BF:8A:9C"
+      ]
+    }
+  }
+]

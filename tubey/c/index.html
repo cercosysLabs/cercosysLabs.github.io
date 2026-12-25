@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FizzyLab challenge</title>
+<meta name="description" content="Your friend challenged you to FizzyLab — sort, spin, replay & build custom puzzles. Can you beat their moves?">
+<meta property="og:title" content="FizzyLab: can you beat my moves?">
+<meta property="og:description" content="Water sort meets Rubik's spin layers, AI pace & custom puzzles. Free on Google Play.">
+<meta name="theme-color" content="#09293c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap">
+<style>
+/* Landing page for friend challenge links. If FizzyLab is installed, Android opens the app before this page loads;
+   this page is what a friend without the app sees, and it sends them to Google Play with the challenge attached. */
+:root{--bg1:#1f6f8a;--bg2:#0b3b52;--bg3:#041821;--fg:#ffffff;--muted:#bfe6f2;--gold:#ffcc3d;--green:#3ddc84;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 80% at 50% 20%,var(--bg1),var(--bg2) 55%,var(--bg3));background-color:var(--bg3);color:var(--fg);font:800 17px/1.45 'Nunito',system-ui,sans-serif;
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.card{width:min(420px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 22px 24px;border-radius:30px;
+  background:linear-gradient(180deg,rgba(20,58,78,.92),rgba(8,26,38,.96));border:3px solid #e6b85c;box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,245,195,.32)}
+.icon{width:118px;height:118px;border-radius:28px;box-shadow:0 12px 28px rgba(0,0,0,.5);overflow:hidden;border:2.5px solid rgba(255,230,150,.7)}
+h1{font:64px/1 'Lilita One',system-ui,sans-serif;margin:2px 0 0;letter-spacing:.03em;color:#ffe97a;-webkit-text-stroke:2px #4a1e00;paint-order:stroke fill;text-shadow:0 2px 0 #d98200,0 5px 0 #4a1e00,0 12px 20px rgba(0,0,0,.5)}
+.sub{color:var(--muted);margin:-6px 0 2px;font-size:17px}
+.msg{background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.14);border-radius:20px;padding:14px 16px;font-size:18px;max-width:100%}
+.msg b{color:var(--gold)}
+.gift{display:inline-block;background:linear-gradient(180deg,#fff2a3,#ffcc33,#e08500);color:#4a2300;border:2px solid #fff5c8;border-radius:999px;padding:6px 16px;font-weight:900;box-shadow:0 4px 0 #7a3e00}
+.btn{display:block;width:100%;text-decoration:none;border-radius:20px;padding:15px;font:24px 'Lilita One',system-ui,sans-serif;letter-spacing:.03em;
+  background:linear-gradient(180deg,#7cff95,#24cc5b 50%,#0e9640);color:#fff;text-shadow:0 2px 0 #08471f;border:2.5px solid #dcffcf;box-shadow:0 6px 0 #074c21,0 10px 20px rgba(0,0,0,.4)}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #074c21}
+.small{color:var(--muted);font-size:14px;font-weight:700;margin:0}
+.small a{color:#fff}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="icon" aria-hidden="true">
+    <svg width="118" height="118" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><defs><radialGradient id="bg2" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#2bb3c4"/><stop offset=".55" stop-color="#0f6f86"/><stop offset="1" stop-color="#073a4a"/></radialGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#e09a16"/></linearGradient></defs>
+      <rect width="108" height="108" fill="url(#bg2)"/>
+      <g transform="translate(54 54) scale(0.95) translate(-54 -54)">
+        <rect x="24.5" y="31" width="59" height="53" rx="9" fill="rgba(255,214,90,.12)" stroke="url(#gold)" stroke-width="3.6"/>
+        <rect x="31.5" y="38" width="12.5" height="42" rx="6" fill="#3cc8ff" stroke="#eaf8ff" stroke-width="1.8"/>
+        <rect x="31.5" y="54" width="12.5" height="12" fill="#ffe03d"/>
+        <rect x="48" y="38" width="12.5" height="42" rx="6" fill="#ff4d5e" stroke="#eaf8ff" stroke-width="1.8"/>
+        <rect x="48" y="54" width="12.5" height="12" fill="#3cc8ff"/>
+        <rect x="64.5" y="38" width="12.5" height="42" rx="6" fill="#ffe03d" stroke="#eaf8ff" stroke-width="1.8"/>
+        <rect x="64.5" y="54" width="12.5" height="12" fill="#ff4d5e"/>
+        <path d="M23 53 l-6 5 l6 5 z" fill="#ffe27a" stroke="#8a5a00" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M85 53 l6 5 l-6 5 z" fill="#ffe27a" stroke="#8a5a00" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M36 25 Q54 13 72 25" fill="none" stroke="#ffe27a" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <h1>FizzyLab</h1>
+  <p class="sub">Sort, Spin &amp; Build Puzzles</p>
+  <p class="msg" id="msg">Your friend invited you to <b>FizzyLab</b> — sort, spin &amp; beat the AI!</p>
+  <span class="gift" id="gift">+200 free coins when you join</span>
+  <a class="btn" id="go" href="https://play.google.com/store/apps/details?id=com.cercosys.pourlab">Play free</a>
+  <p class="small" id="note">Opening Google Play…</p>
+  <p class="small"><a href="https://cercosyslabs.github.io/tubey/privacy/">Privacy Policy</a> · <a href="https://cercosyslabs.github.io/">FizzyLab Home</a></p>
+</main>
+<script>
+(function(){
+  var PKG='com.cercosys.pourlab', STORE='https://play.google.com/store/apps/details?id='+PKG;
+  var q=new URLSearchParams(location.search);
+  function num(k,max){var v=q.get(k);return v&&/^\d{1,6}$/.test(v)&&+v>0&&+v<=max?+v:0}
+  var level=num('levelId',99999), seed=num('seed',999999), moves=num('targetMoves',9999);
+  var diff=/^[emh]$/.test(q.get('diff')||'')?q.get('diff'):'';
+  var code=/^[A-Za-z0-9]{6}$/.test(q.get('inviterCode')||'')?q.get('inviterCode').toUpperCase():'';
+  var daily=q.get('mode')==='daily'&&seed&&diff;
+  var lab=/^[0-9ab]{0,4}(-[0-9ab]{0,4}){2,13}(~f[34])?$/.test(q.get('lab')||'')?q.get('lab'):'';
+  // The same challenge travels to the app through Google Play's install referrer
+  var ref=[];
+  if(lab)ref.push('lb='+lab);else if(daily)ref.push('dd='+seed,'df='+diff);else if(level)ref.push('ch='+level);
+  if(moves)ref.push('m='+moves);if(code)ref.push('f='+code);
+  var play=STORE+(ref.length?'&referrer='+encodeURIComponent(ref.join('&')):'');
+  var names={e:'Easy',m:'Medium',h:'Hard'};
+  var msg=document.getElementById('msg');
+  if(lab){
+    msg.textContent='Your friend made a FizzyLab puzzle for you'+(moves?' and solved it in ':'. Can you solve it?');
+    if(moves){var lb=document.createElement('b');lb.textContent=moves+' moves';msg.appendChild(lb);msg.appendChild(document.createTextNode('. Can you beat them?'))}
+    document.getElementById('go').textContent='Play the puzzle';
+  }else if(daily||level){
+    msg.textContent='';
+    msg.appendChild(document.createTextNode('Your friend solved '+(daily?'a '+names[diff]+' daily puzzle':'level '+level)+(moves?' in ':'')));
+    if(moves){var b=document.createElement('b');b.textContent=moves+' moves';msg.appendChild(b)}
+    msg.appendChild(document.createTextNode('. Can you beat them?'));
+    document.getElementById('go').textContent='Accept the challenge';
+  }
+  if(!code)document.getElementById('gift').style.display='none';
+  var go=document.getElementById('go');go.href=play;
+  // On Android, try the app first (if installed), else fall back to Google Play
+  var android=/Android/i.test(navigator.userAgent);
+  if(android){
+    var intent='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package='+PKG+';S.browser_fallback_url='+encodeURIComponent(play)+';end';
+    go.href=intent;
+    setTimeout(function(){location.href=intent},1200);
+  }else{
+    document.getElementById('note').textContent='FizzyLab is available for Android phones on Google Play.';
+  }
+})();
+</script>
+</body>
+</html>
