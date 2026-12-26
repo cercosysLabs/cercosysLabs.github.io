@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "com.cercosys.pourlab",
       "sha256_cert_fingerprints": [
-        "BE:23:4F:47:0E:F1:84:24:A4:0B:00:62:66:53:9A:D5:4A:FC:0A:7E:54:50:9D:03:D6:E5:EF:E9:28:9C:81:96"
+        "BE:23:4F:47:0E:F1:84:24:A4:0B:00:62:66:53:9A:D5:4A:FC:0A:7E:54:50:9D:03:D6:E5:EF:E9:28:9C:81:96",
+        "A2:50:C1:EA:5F:78:7B:C9:A5:A1:A2:ED:7A:4C:86:66:CC:BA:7D:B9:8E:AA:2F:10:75:34:72:30:21:B8:19:9C"
       ]
     }
   }
